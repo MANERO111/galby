@@ -56,7 +56,7 @@ export default function StoreLocator() {
   // Load the Google Maps JavaScript API script
   const { isLoaded } = useJsApiLoader({
     id: 'google-map-script',
-    googleMapsApiKey: "AIzaSyCMTtbEh0BlBBD3Nc9PGtk12rCdYhmpGqQ" // <--- Replace this with your API key
+    googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || "" // <--- Replace this with your API key
   });
 
   const [map, setMap] = React.useState<google.maps.Map | null>(null);
@@ -93,7 +93,7 @@ export default function StoreLocator() {
   };
 
   return (
-    <section className="w-full bg-white px-4 py-12 md:px-12 lg:px-24 font-montserrat text-gray-900 select-none pb-60">
+    <section className="w-full bg-white px-4 py-12 md:px-12 lg:px-24 font-montserrat text-gray-900 select-none pb-30 md:pb-70">
       <div className="max-w-7xl mx-auto">
         
         {/* Top Titles */}
