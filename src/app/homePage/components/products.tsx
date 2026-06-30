@@ -34,13 +34,13 @@ const ProductsShowcase = () => {
     }
   ]);
   
-  const [filteredProducts, setFilteredProducts] = useState([]);
+  const [filteredProducts, setFilteredProducts] = useState<typeof products>([]);
   const [activeCategory, setActiveCategory] = useState('HYDRASKIN'); // Defaulting to HYDRASKIN as pictured
-  const [addingToCart, setAddingToCart] = useState({});
-  const scrollContainerRef = useRef(null);
+  const [addingToCart, setAddingToCart] = useState<{ [key: number]: boolean }>({});
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
   
-  const [touchStart, setTouchStart] = useState(null);
-  const [touchEnd, setTouchEnd] = useState(null);
+  const [touchStart, setTouchStart] = useState<number | null>(null);
+  const [touchEnd, setTouchEnd] = useState<number | null>(null);
   const [isDragging, setIsDragging] = useState(false);
 
   useEffect(() => {
@@ -51,7 +51,7 @@ const ProductsShowcase = () => {
           'MATISKIN': 2,
           'HYDRASKIN': 3
         };
-        return product.category_id === categoryMap[activeCategory];
+        return product.category_id === categoryMap[activeCategory as keyof typeof categoryMap];
       });
       setFilteredProducts(filtered);
     }
@@ -59,11 +59,11 @@ const ProductsShowcase = () => {
 
   const categories = ['HYDRASKIN', 'MATISKIN', 'UNISKIN']; // Ordered as shown in image
 
-  const formatPrice = (price) => {
-    return `${parseFloat(price).toFixed(2)} DH`;
+  const formatPrice = (price: string | number) => {
+    return `${parseFloat(price as string).toFixed(2)} DH`;
   };
 
-  const handleAddToCart = async (product) => {
+  const handleAddToCart = async (product: typeof products[0]) => {
     setAddingToCart(prev => ({ ...prev, [product.id]: true }));
     setTimeout(() => {
       alert('Produit ajouté au panier');
@@ -71,13 +71,13 @@ const ProductsShowcase = () => {
     }, 500);
   };
 
-  const handleTouchStart = (e) => {
+  const handleTouchStart = (e: any) => {
     setTouchEnd(null);
     setTouchStart(e.targetTouches[0].clientX);
     setIsDragging(true);
   };
 
-  const handleTouchMove = (e) => {
+  const handleTouchMove = (e: any) => {
     if (!isDragging) return;
     setTouchEnd(e.targetTouches[0].clientX);
   };
@@ -93,12 +93,12 @@ const ProductsShowcase = () => {
     setIsDragging(false);
   };
 
-  const handleMouseDown = (e) => {
+  const handleMouseDown = (e: any) => {
     setTouchStart(e.clientX);
     setIsDragging(true);
   };
 
-  const handleMouseMove = (e) => {
+  const handleMouseMove = (e: any) => {
     if (!isDragging || !touchStart) return;
     e.preventDefault();
     setTouchEnd(e.clientX);
@@ -119,14 +119,14 @@ const ProductsShowcase = () => {
 
   const scrollLeft = () => {
     if (scrollContainerRef.current) {
-      const cardWidth = scrollContainerRef.current.children[0]?.offsetWidth || 288;
+      const cardWidth = (scrollContainerRef.current.children[0] as HTMLElement)?.offsetWidth || 288;
       scrollContainerRef.current.scrollBy({ left: -(cardWidth + 24), behavior: 'smooth' });
     }
   };
 
   const scrollRight = () => {
     if (scrollContainerRef.current) {
-      const cardWidth = scrollContainerRef.current.children[0]?.offsetWidth || 288;
+      const cardWidth = (scrollContainerRef.current.children[0] as HTMLElement)?.offsetWidth || 288;
       scrollContainerRef.current.scrollBy({ left: cardWidth + 24, behavior: 'smooth' });
     }
   };
