@@ -63,10 +63,10 @@ export default function HydraskinShowcase() {
 
   return (
     <div
-      className="w-full min-h-screen lg:min-h-[70vh] flex flex-col transition-colors duration-500 font-montserrat"
+      className="w-full min-h-screen lg:min-h-0 lg:h-[65vh] flex flex-col transition-colors duration-500 font-montserrat  overflow-hidden"
       style={{ backgroundColor: slide.bg }}
     >
-      {/* 1. TOP HERO IMAGE SECTION (Full-bleed on mobile, columns on desktop) */}
+      {/* 1. TOP HERO IMAGE SECTION (Full-bleed on mobile only) */}
       <div className="w-full lg:hidden relative aspect-[4/3] ">
         <img
           key={currentSlide}
@@ -76,27 +76,16 @@ export default function HydraskinShowcase() {
         />
       </div>
 
-      {/* Main Container for content split */}
-      <div className="container mx-auto px-4 flex-1 flex flex-col justify-between py-8 lg:py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center h-full">
-
-          {/* DESKTOP-ONLY IMAGE TARGET CONTAINER */}
-          <div className="hidden lg:block relative order-2">
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/3]">
-              <img
-                src={slide.img}
-                alt={`Slide ${currentSlide + 1}`}
-                className="w-full h-full object-cover"
-              />
-            </div>
-          </div>
-
-          {/* TEXT & COPY CONTENT BLOCK */}
-          <div className="flex flex-col items-center lg:items-start text-center lg:text-left space-y-6 lg:space-y-8 order-1">
+      {/* Main Split Layout Container */}
+      <div className="w-full flex-1 flex flex-col lg:flex-row justify-between">
+        
+        {/* TEXT & COPY CONTENT BLOCK */}
+        <div className="w-full lg:w-1/2 px-6 py-8 md:px-12 lg:px-24 lg:py-0 flex flex-col justify-center items-center text-center lg:text-left order-1 relative z-10">
+          <div className="space-y-6 lg:space-y-8 w-full max-w-xl">
             
             {/* Slide Title & Subtitle Container */}
             <div className="space-y-4 w-full">
-              <h1 className="text-2xl md:text-3xl lg:text-5xl leading-tight whitespace-pre-line tracking-tight text-slate-950">
+              <h1 className="text-2xl md:text-4xl lg:text-[44px] font-normal leading-tight whitespace-pre-line tracking-tight text-slate-950">
                 {slide.titleParts.map((part, i) => (
                   <span
                     key={i}
@@ -112,7 +101,7 @@ export default function HydraskinShowcase() {
               </h1>
               
               <p 
-                className="text-sm md:text-base lg:text-xl font-light text-slate-700 whitespace-pre-line max-w-xl mx-auto lg:mx-0" 
+                className="text-sm md:text-base lg:text-lg font-light text-slate-700 whitespace-pre-line max-w-xl mx-auto lg:mx-0 leading-relaxed" 
                 style={{ fontFamily: 'Montserrat, sans-serif' }}
               >
                 {slide.subtitle}
@@ -120,25 +109,28 @@ export default function HydraskinShowcase() {
             </div>
 
             {/* Action Call to Action Button */}
-            <button
-              className="px-10 py-3 font-medium transition-all duration-300 border-2 border-slate-900 bg-transparent text-slate-900 hover:bg-slate-900 hover:text-white focus:outline-none"
-              style={{ fontFamily: 'Montserrat, sans-serif' }}
-            >
-              {slide.cta}
-            </button>
+            <div className="pt-2">
+              <button
+                className="px-8 py-3 font-medium transition-all duration-300 border border-slate-900 bg-transparent text-slate-900 hover:bg-slate-900 hover:text-white focus:outline-none text-sm md:text-base tracking-wide"
+                style={{ fontFamily: 'Montserrat, sans-serif' }}
+              >
+                {slide.cta}
+              </button>
+            </div>
 
             {/* Bottom Controls / Pagination Wrapper Layout */}
-            <div className="w-full flex flex-col items-center lg:items-start space-y-6 pt-4">
+            {/* Kept flex-col on desktop to put tracker lines cleanly above the controls */}
+            <div className="w-full flex flex-col justify-end items-center space-y-4 pt-10 center">
               
               {/* Flat Segmented Line Tracker */}
-              <div className="flex w-full max-w-[240px] gap-1.5 h-1">
+              <div className="flex w-full max-w-[180px] gap-1.5 h-[2px]">
                 {slides.map((_, index) => (
                   <button
                     key={index}
                     onClick={() => setCurrentSlide(index)}
-                    className="h-full flex-1 transition-all duration-300 rounded-full"
+                    className="h-full flex-1 transition-all duration-300"
                     style={{
-                      backgroundColor: index === currentSlide ? slide.accent : 'rgba(0,0,0,0.15)',
+                      backgroundColor: index === currentSlide ? '#111111' : 'rgba(0,0,0,0.15)',
                     }}
                     aria-label={`Go to slide ${index + 1}`}
                   />
@@ -146,16 +138,16 @@ export default function HydraskinShowcase() {
               </div>
 
               {/* Arrow and Text Counters */}
-              <div className="flex items-center justify-between w-full md:max-w-[280px] max-w-[95%]">
+              <div className="flex items-center justify-between w-full max-w-[80%]">
                 <button
                   onClick={prevSlide}
-                  className="p-2 rounded-full hover:bg-black/5 active:bg-black/10 transition-colors"
+                  className="p-1 text-slate-800 hover:opacity-60 transition-opacity"
                   aria-label="Previous slide"
                 >
-                  <ChevronLeft className="w-5 h-5 text-slate-800" />
+                  <ChevronLeft className="w-4 h-4 stroke-[1.5]" />
                 </button>
 
-                <div className="flex items-center space-x-1.5 font-medium text-base text-slate-800">
+                <div className="flex items-center space-x-1.5 font-medium text-sm text-slate-900 tracking-wider">
                   <span>{currentSlide + 1}</span>
                   <span className="text-slate-400">/</span>
                   <span className="text-slate-400">{totalSlides}</span>
@@ -163,18 +155,27 @@ export default function HydraskinShowcase() {
 
                 <button
                   onClick={nextSlide}
-                  className="p-2 rounded-full hover:bg-black/5 active:bg-black/10 transition-colors"
+                  className="p-1 text-slate-800 hover:opacity-60 transition-opacity"
                   aria-label="Next slide"
                 >
-                  <ChevronRight className="w-5 h-5 text-slate-800" />
+                  <ChevronRight className="w-4 h-4 stroke-[1.5]" />
                 </button>
               </div>
 
             </div>
 
           </div>
-
         </div>
+
+        {/* DESKTOP-ONLY IMAGE TARGET CONTAINER */}
+        <div className="hidden lg:block w-1/2 h-full order-2 relative">
+          <img
+            src={slide.img}
+            alt={`Slide ${currentSlide + 1}`}
+            className="w-full h-full object-cover"
+          />
+        </div>
+
       </div>
     </div>
   );

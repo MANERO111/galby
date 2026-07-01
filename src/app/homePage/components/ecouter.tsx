@@ -46,7 +46,7 @@ const TestimonialsSection = () => {
 
   return (
     <div className="bg-white py-16 max-md:py-10 font-montserrat">
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto px-8 md:px-4">
         
         {/* Header */}
         <div className="text-center mb-12 max-md:mb-8">
@@ -64,11 +64,11 @@ const TestimonialsSection = () => {
           {testimonials.map((testimonial) => (
             <div 
               key={testimonial.id} 
-              className="bg-[#FFF4F4] max-md:bg-[#FFF5F5] rounded-lg max-md:rounded-2xl overflow-hidden shadow-sm h-160 max-md:h-auto max-md:p-2 max-md:flex max-md:flex-col max-md:justify-between"
+              className="bg-[#FFF4F4] max-md:bg-[#FFF5F5] rounded-md  overflow-hidden shadow-sm h-160 max-md:h-auto max-md:p-2 max-md:flex max-md:flex-col max-md:justify-between"
             >
               
               {/* Before/After Images */}
-              <div className="relative h-auto max-md:rounded-xl max-md:overflow-hidden max-md:aspect-[3/4]">
+              <div className="relative h-auto rounded-md max-md:overflow-hidden max-md:aspect-[3/4]">
                 <div className="flex h-full">
                   {/* Before Image */}
                   <div className="w-1/2 relative">

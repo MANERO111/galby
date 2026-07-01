@@ -13,9 +13,11 @@ const Footer = () => {
         <p className="text-[8px] md:text-sm mb-2 md:mb-8 opacity-90 text-gray-200">
           Grâce à notre test, identifiez vos besoins cutanés et trouvez les soins les plus adaptés.
         </p>
-        <button className="bg-[#12141D] hover:bg-gray-800 text-white px-5 py-1 text-xs md:px-12 md:py-4  font-normal md:text-lg transition-colors duration-200">
-          Analyser ma peau
-        </button>
+        <a href="/peau">
+          <button className="bg-[#12141D] hover:bg-gray-800 text-white px-5 py-1 text-xs md:px-12 md:py-4  font-normal md:text-lg transition-colors duration-200">
+            Analyser ma peau
+          </button>
+        </a>
       </div>
 
       {/* Main footer section */}
@@ -53,9 +55,9 @@ const Footer = () => {
             <div>
               <h3 className="text-[9px] md:text-lg font-semibold mb-3 md:mb-6">home</h3>
               <div className="space-y-2 md:space-y-4 text-gray-300 text-[9px] md:text-base">
-                <a href="#" className="block hover:text-white transition-colors">UNISKIN</a>
-                <a href="#" className="block hover:text-white transition-colors">HYDRASKIN</a>
-                <a href="#" className="block hover:text-white transition-colors">MATISKIN</a>
+                <a href="/uniskin" className="block hover:text-white transition-colors">UNISKIN</a>
+                <a href="/hydraskin" className="block hover:text-white transition-colors">HYDRASKIN</a>
+                <a href="/matiskin" className="block hover:text-white transition-colors">MATISKIN</a>
               </div>
             </div>
 
@@ -63,8 +65,10 @@ const Footer = () => {
             <div>
               <h3 className="text-[9px] md:text-lg font-semibold mb-3 md:mb-6">LA SCIENCE</h3>
               <div className="space-y-2 md:space-y-4 text-gray-300 text-[9px] md:text-base">
-                <a href="#" className="block hover:text-white transition-colors">A PROPOS</a>
-                <a href="#" className="block hover:text-white transition-colors">VOTRE PEAU</a>
+                <a href="/histoire" className="block hover:text-white transition-colors">A PROPOS</a>
+                <a href="/synergie" className="block hover:text-white transition-colors">SYNERGIE</a>
+                <a href="/technologie" className="block hover:text-white transition-colors">MICROBIOME-TECH</a>
+                <a href="/peau" className="block hover:text-white transition-colors">VOTRE PEAU</a>
               </div>
             </div>
 

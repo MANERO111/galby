@@ -22,7 +22,7 @@ export default function HeroSection() {
       {/* 2. Top Navigation Breadcrumbs */}
       <nav className="absolute top-0 left-0 z-10 p-6 md:p-10 uppercase tracking-widest text-[10px] md:text-xs max-sm:hidden  text-gray-300 font-light">
         <div className="flex items-center space-x-2">
-          <Link href="/la-marque" className="hover:text-white underline underline-offset-4 transition-colors">
+          <Link href="/histoire" className="hover:text-white underline underline-offset-4 transition-colors">
             La Marque
           </Link>
           <span>&gt;</span>

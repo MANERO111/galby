@@ -12,7 +12,7 @@ const ProductsShowcase = () => {
       price: 250.00,
       stock_quantity: 10,
       category_id: 3, // HYDRASKIN
-      image_url: 'img/creme_hydratante.png'
+      image_url: 'img/hydraskin_product1.png'
     },
     {
       id: 2,
@@ -21,7 +21,7 @@ const ProductsShowcase = () => {
       price: 250.00,
       stock_quantity: 15,
       category_id: 3, // HYDRASKIN
-      image_url: 'img/creme_solaire.png'
+      image_url: 'img/hydraskin_product2.png'
     },
     {
       id: 3,
@@ -30,7 +30,7 @@ const ProductsShowcase = () => {
       price: 250.00,
       stock_quantity: 5,
       category_id: 3, // HYDRASKIN
-      image_url: 'img/contour_yeux.png'
+      image_url: 'img/hydraskin_product3.png'
     }
   ]);
   
@@ -132,10 +132,10 @@ const ProductsShowcase = () => {
   };
 
   return (
-    <div className="bg-[#E2FAFF] min-h-screen w-full flex flex-col md:flex-row select-none overflow-x-hidden font-montserrat">
+    <div className="bg-[#E2FAFF] min-h-[70vh] w-full flex flex-col md:flex-row select-none overflow-x-hidden font-montserrat">
       
       {/* Top Section - Full Width Hero Image */}
-      <div className="w-full relative h-[45vh]  min-h-[320px] max-h-[480px] md:h-screen md:max-h-[1000px]">
+      <div className="md:w-[30%] w-full relative md:bg-[#C4E8F0] h-[45vh]  min-h-[320px] max-h-[400px] md:h-screen md:max-h-[1000px]">
         <img 
           src="img/products_lpic.png" 
           alt="Woman applying skincare product"
@@ -177,7 +177,7 @@ const ProductsShowcase = () => {
           {/* Core Horizontal Scroll Loop Wrapper */}
           <div
             ref={scrollContainerRef}
-            className="flex gap-6 overflow-x-auto scrollbar-hide py-4 w-full justify-start md:justify-center items-stretch snap-x snap-mandatory cursor-grab active:cursor-grabbing"
+            className="flex gap-3 md:gap-6 overflow-x-auto scrollbar-hide  py-4 w-full justify-start md:justify-center items-stretch snap-x snap-mandatory cursor-grab active:cursor-grabbing"
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
             onTouchEnd={handleTouchEnd}
@@ -194,10 +194,10 @@ const ProductsShowcase = () => {
               filteredProducts.map((product) => (
                 <div 
                   key={product.id} 
-                  className="snap-start flex-shrink-0 w-[260px] md:w-[300px] flex flex-col justify-between items-center text-center"
+                  className="snap-start flex-shrink-0 w-[150px] md:w-[300px] flex flex-col justify-between items-center text-center"
                 >
                   {/* Product Artwork Frame */}
-                  <div className="w-full aspect-[3/4] max-h-[220px] bg-transparent relative flex items-center justify-center mb-4">
+                  <div className="w-full aspect-[2/3] max-h-[230px] md:max-h-[480px] bg-transparent relative flex items-center justify-center mb-4">
                     {product.image_url ? (
                       <img 
                         src={product.image_url} 
@@ -215,25 +215,25 @@ const ProductsShowcase = () => {
                   {/* Metadata and Details */}
                   <div className="w-full flex flex-col flex-1 items-center justify-between">
                     <div>
-                      <h3 className="font-bold text-black text-xs md:text-sm tracking-wider mb-2 leading-tight uppercase">
+                      <h3 className="font-bold text-black text-[7px] md:text-sm tracking-wider mb-1 md:mb-2 leading-tight uppercase">
                         {product.name}
                       </h3>
                       
-                      <p className="text-black/70 text-[11px] md:text-xs leading-relaxed mb-3 line-clamp-3 px-1 max-w-[250px] mx-auto font-light">
+                      <p className="text-black/70 text-[7px] md:text-xs leading-relaxed md:mb-3 line-clamp-3 px-1 max-w-[250px] mx-auto font-light">
                         {product.description}
                       </p>
                     </div>
                     
                     <div className="w-full">
-                      <div className="mb-3">
-                        <span className="text-sm md:text-base font-bold text-black tracking-wide">
+                      <div className="md:mb-3">
+                        <span className="text-[10px] md:text-base font-bold text-black tracking-wide">
                           {formatPrice(product.price)}
                         </span>
                       </div>
                       
                       {/* Stylized Action Button matching the Image */}
                       <button 
-                        className="w-full bg-transparent border border-black/80 hover:bg-black hover:text-white px-4 py-2 text-[11px] font-medium text-black tracking-widest transition-all duration-300 flex items-center justify-center space-x-2 uppercase"
+                        className="w-full bg-transparent border border-black/80 hover:bg-black hover:text-white px-4 py-2 text-[6px] md:text-[11px] font-medium text-black tracking-widest transition-all duration-300 flex items-center justify-center space-x-2 uppercase"
                         disabled={product.stock_quantity === 0 || addingToCart[product.id]}
                         onClick={(e) => {
                           e.stopPropagation();
