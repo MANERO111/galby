@@ -293,7 +293,7 @@ const Navbar = () => {
             </a>
 
             {/* Catalogue */}
-            <a href="#" onClick={() => setActiveNav('CATALOGUE')} className={linkCls('CATALOGUE')}>
+            <a href="./CatalogueGALBY1.pdf"  target="_blank" rel="noopener noreferrer" onClick={() => setActiveNav('CATALOGUE')} className={linkCls('CATALOGUE')}>
               <img src="/img/catalogue.png" alt="cat" className="w-4 h-4 md:w-5 md:h-5" /><span>CATALOGUE</span>
             </a>
           </div>
